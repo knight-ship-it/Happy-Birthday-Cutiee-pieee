@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Mommy 🎂💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(to bottom, #ffb6c1, #ff69b4);
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+
+h1 {
+  margin-top: 60px;
+  font-size: 42px;
+  color: white;
+  text-shadow: 0 0 15px red;
+}
+
+#text {
+  margin-top: 20px;
+  font-size: 20px;
+  padding: 10px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: hotpink;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: hotpink;
+  color: white;
+}
+
+/* Heart rain */
+.heart {
+  position: absolute;
+  top: -10px;
+  font-size: 22px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Mommy 💖</h1>
+<div id="text"></div>
+
+<button onclick="show()">Tap Here 🎁</button>
+
+<!-- Song -->
+<audio controls autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Typing message
+let msg = "Aaj ka din sabse special hai 🎉\nKyuki aaj meri Mommy ka birthday hai 💖\nAap meri duniya ho ❤️\nHappy Birthday Mommy 🎂🥺";
+let i = 0;
+
+function type() {
+  if (i < msg.length) {
+    document.getElementById("text").innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(type, 50);
+  }
+}
+type();
+
+// Button
+function show() {
+  alert("I Love You Mommy 💖🎂");
+}
+
+// Heart rain
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 200);
+</script>
+
+</body>
+</html>
